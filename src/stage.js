@@ -60,20 +60,20 @@ export function stage(canvas) {
   const focus=new T.Vector3()
   const ray=new T.Raycaster()
   const rect=new T.Box3()
-  let width,height,quality=1,px=1,zoom=1,desiredZoom=1
+  let width,height,quality=1,needsResize=false,zoom=1,desiredZoom=1
   let azimuth=Math.PI,elevation=.042,yaw=azimuth,pitch=elevation
   let wide=false,blend=0,air=1,first=true,angle=0,avoid=0,mapAngle=overviewYaw
   function resize() {
     width=window.innerWidth
     height=window.innerHeight
-    px=Math.max(.72,Math.min(devicePixelRatio,2,Math.sqrt(3850000/(width*height)))*quality)
-    renderer.setPixelRatio(px)
-    renderer.setSize(width,height,false)
+    const px=Math.max(.72,Math.min(devicePixelRatio,2,Math.sqrt(3850000/(width*height)))*quality)
+    renderer.setDrawingBufferSize(width,height,px)
     camera.aspect=width/height
     camera.updateProjectionMatrix()
+    needsResize=false
   }
   resize()
-  window.addEventListener('resize',resize)
+  window.addEventListener('resize',()=>{needsResize=true})
   function cameraFrame(game,dt) {
     const p=game.player
     const portrait=height>width
@@ -158,7 +158,7 @@ export function stage(canvas) {
     get angle(){return angle},
     get map(){return wide},
     get quality(){return quality},
-    resolution(scale) {quality=scale;resize()},
+    resolution(scale) {quality=scale;needsResize=true},
     rotate(x,y){
       if(wide)mapAngle-=x*.006
       else {
@@ -225,6 +225,9 @@ export function stage(canvas) {
       return result
     },
     render(game,dt,time) {
+      // Changing the WebGL buffer clears it. Always draw the new picture in
+      // the same frame, including after rotation or adaptive quality changes.
+      if(needsResize)resize()
       cameraFrame(game,dt)
       bot.animate(game,dt,time,angle)
       ship.tick(game,dt,time)

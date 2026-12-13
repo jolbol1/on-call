@@ -132,6 +132,26 @@ for(const engine of [webkit,chromium]){
     }
     await page.reload({waitUntil:'networkidle'})
     await page.waitForSelector('#loading',{state:'hidden'})
+    // Inspect the world before composition, on the very frame the buffer
+    // changes. A screenshot taken later will miss a one-frame black flash.
+    await page.evaluate(()=>{
+      const canvas=document.querySelector('#stage')
+      const gl=canvas.getContext('webgl2')
+      const pixels=new Uint8Array(16*16*4)
+      const stats=window.resizeStats={count:0,blank:[]}
+      let width=canvas.width,height=canvas.height
+      function inspect(){
+        if(width!==canvas.width||height!==canvas.height){
+          width=canvas.width
+          height=canvas.height
+          stats.count++
+          gl.readPixels(Math.floor(width/2),Math.floor(height/2),16,16,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
+          if(!pixels.some((value,i)=>i%4!==3&&value))stats.blank.push([width,height])
+        }
+        requestAnimationFrame(inspect)
+      }
+      requestAnimationFrame(inspect)
+    })
     for(const [width,height] of [[390,844],[320,568],[375,548],[375,620],[568,264],[568,320],[667,301],[667,375],[812,320],[844,300],[844,390],[932,430],[1024,768]]){
       await page.setViewportSize({width,height})
       await wait(540)
@@ -157,6 +177,9 @@ for(const engine of [webkit,chromium]){
       if(blocked.length||[320,390,568,844].includes(width)||height===548)await shot(width+'x'+height)
       check(!blocked.length,width,height,blocked)
     }
+    const stats=await page.evaluate(()=>window.resizeStats)
+    console.log('Resized frames',stats)
+    check(stats.count>=12&&!stats.blank.length,'missing world after resize',stats)
   }catch(e){failures.push([name,e.message]);console.error(e)}
   finally{await browser.close()}
 }
