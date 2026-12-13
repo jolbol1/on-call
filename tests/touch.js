@@ -1,12 +1,13 @@
-import { chromium } from 'playwright'
+import { chromium,webkit,devices } from 'playwright'
 import { strict as assert } from 'node:assert'
 import { mkdir } from 'node:fs/promises'
-const [label='touch',site='http://127.0.0.1:5173/']=process.argv.slice(2)
-const browser=await chromium.launch({channel:'chrome',headless:true,args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']})
+const [label='touch',site='http://127.0.0.1:5173/',engine='chromium']=process.argv.slice(2)
+const safari=engine==='webkit'
+const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome',headless:true,args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']})
 try{
   await mkdir('test-output',{recursive:true})
   for(const [width,height] of [[390,844],[844,390],[320,568],[1024,768]]) {
-    const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:true,isMobile:true})
+    const page=await browser.newPage({...(safari?devices['iPhone 13']:{}),viewport:{width,height},deviceScaleFactor:1,hasTouch:true,isMobile:true})
     const errors=[]
     page.on('pageerror',e=>errors.push(e))
     const delay=t=>page.waitForTimeout(t)
@@ -15,6 +16,15 @@ try{
     const hold=async (sel,duration)=>{
       const r=await page.locator(sel).boundingBox()
       const x=Math.floor(r.x+r.width*.5),y=Math.floor(r.y+r.height*.5)
+      if(safari){
+        // Playwright supports native WebKit taps but has no press-and-hold
+        // API. Drive just the sustained presses using DOM pointer events.
+        const point={pointerId:51,pointerType:'touch',clientX:x,clientY:y,isPrimary:true}
+        await page.locator(sel).dispatchEvent('pointerdown',{...point,buttons:1})
+        await delay(duration)
+        await page.locator('body').dispatchEvent('pointerup',{...point,buttons:0})
+        return
+      }
       const client=await page.context().newCDPSession(page)
       await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
       await delay(duration)

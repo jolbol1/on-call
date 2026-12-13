@@ -6,6 +6,7 @@ export function controls(world, actions) {
   const $=s=>document.querySelector(s)
   const stick=$('#stick')
   const knob=stick.firstElementChild
+  const held=new Map()
   const canvas=$('#stage')
   const keycaps=new Map([...document.querySelectorAll('.keys kbd')].map(el=>[el.textContent,el]))
   let destination=null,drag=null,stickId=null,trigger=false
@@ -31,24 +32,85 @@ export function controls(world, actions) {
     world.rotate(e.movementX*.48,e.movementY*.48)
   })
   const movement=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])
+  // Keep each finger independent. A lift on the climb button must not
+  // release steering, even when both pointers end outside their controls.
+  function endPress(id){
+    const press=held.get(id)
+    if(!press)return
+    held.delete(id)
+    const {el,prop}=press
+    if(prop==='stick'){
+      stickId=null
+      touch.x=touch.y=0
+      knob.style.transform=''
+      return
+    }
+    let sameButton=false, sameAction=false
+    for(const other of held.values()){
+      if(other.el===el)sameButton=true
+      if(other.prop===prop)sameAction=true
+    }
+    if(!sameButton)el.classList.remove('held')
+    if(!sameAction)touch[prop]=false
+  }
   function clear(){
     destination=null
     drag=null
     keys.clear()
-    stickId=null
+    for(const id of held.keys())endPress(id)
     trigger=false
-    touch.x=touch.y=0
     touch.rise=touch.dive=touch.repair=false
-    knob.style.transform=''
     for(const k of keycaps.values())k.classList.remove('down')
   }
   window.addEventListener('blur',clear)
+  window.addEventListener('pagehide',clear)
+  document.addEventListener?.('visibilitychange',()=>{if(document.hidden)clear()})
+  window.addEventListener('orientationchange',clear)
+  window.screen?.orientation?.addEventListener?.('change',clear)
+
+  // Capture can fail if iOS has already interrupted the gesture. Window
+  // listeners still track its moves and release when capture is unavailable.
+  function capture(el,id){
+    try{el.setPointerCapture?.(id)}catch{}
+  }
+  function finishPointer(e){
+    const id=e.pointerId
+    if(e.type!=='lostpointercapture'||e.target===held.get(id)?.el)endPress(id)
+    // Leave a real canvas release for the tap-to-navigate handler.
+    if(drag?.id===id&&(e.type!=='pointerup'||e.target!==canvas))drag=null
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    window.addEventListener(type,finishPointer,true)
+  }
+  // Touch identifiers and pointer IDs are different namespaces. Match by
+  // the touch's original surface if WebKit omitted the pointer's end event.
+  function reconcileTouches(e){
+    const stillDown=el=>Array.from(e.touches).some(t=>el.contains(t.target))
+    for(const [id,press] of held){
+      if(press.type==='touch'&&!stillDown(press.el))endPress(id)
+    }
+    if(drag?.type==='touch'&&!stillDown(canvas))drag=null
+  }
+  for(const type of ['touchend','touchcancel']){
+    window.addEventListener(type,reconcileTouches,{capture:true,passive:true})
+  }
+  window.addEventListener('pointerdown',e=>{
+    // A browser can reuse a pointer ID after an interrupted press.
+    endPress(e.pointerId)
+    if(drag?.id===e.pointerId)drag=null
+    // A new primary touch starts a fresh sequence, even after the OS took
+    // the previous finger away without delivering any terminal events.
+    if(e.pointerType==='touch'&&e.isPrimary){
+      for(const [id,press] of held)if(press.type==='touch')endPress(id)
+      if(drag?.type==='touch')drag=null
+    }
+  },true)
   window.addEventListener('keydown',e=>{
-    if(e.metaKey||e.altKey||e.ctrlKey||$('#console').open||e.target.matches('input,select,textarea'))return
+    if(e.metaKey||e.altKey||e.ctrlKey||$('#console').open||e.target.matches?.('input,select,textarea'))return
     if(e.code==='KeyT'&&actions.active()){release();return actions.status()}
     if(!e.repeat&&e.code==='KeyQ'&&actions.active())return actions.ack?.()
     if(e.code==='Escape'&&locked()){release();return}
-    if(e.code==='Space'&&e.target.matches('button:focus-visible'))return
+    if(e.code==='Space'&&e.target.matches?.('button:focus-visible'))return
     if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown','Space'].includes(e.code))e.preventDefault()
     if(e.repeat)return
     if(e.code==='KeyN')return navigate()
@@ -80,8 +142,8 @@ export function controls(world, actions) {
       return
     }
     actions.unlock()
-    canvas.setPointerCapture(e.pointerId)
-    drag={x:e.clientX,y:e.clientY,dx:0,dy:0,id:e.pointerId,moved:false}
+    capture(canvas,e.pointerId)
+    drag={x:e.clientX,y:e.clientY,dx:0,dy:0,id:e.pointerId,type:e.pointerType,moved:false,steering:stickId!==null}
   })
   canvas.addEventListener('pointermove',e=>{
     if(drag?.id!==e.pointerId)return
@@ -92,7 +154,6 @@ export function controls(world, actions) {
     if(drag.moved)world.rotate(dx,dy)
   })
   canvas.addEventListener('pointercancel',()=>{
-    drag=null
     if(locked())touch.repair=trigger=false
   })
   canvas.addEventListener('pointerup',e=>{
@@ -107,7 +168,7 @@ export function controls(world, actions) {
       look()
       return
     }
-    if(!drag.moved&&e.button===0){
+    if(!drag.moved&&!drag.steering&&e.button===0){
       const pos=world.pick(e.clientX,e.clientY)
       if(pos)destination=pos
     }
@@ -139,6 +200,7 @@ export function controls(world, actions) {
   function adjust(e){
     if(stickId!==e.pointerId)return
     const rect=stick.getBoundingClientRect()
+    if(!rect.width){endPress(e.pointerId);return}
     const x=e.clientX-rect.x-rect.width/2,y=e.clientY-rect.y-rect.height/2
     const limit=rect.width*.37
     const divisor=Math.max(limit,Math.hypot(x,y))
@@ -146,30 +208,30 @@ export function controls(world, actions) {
     knob.style.transform='translate('+touch.x*limit+'px,'+touch.y*limit+'px)'
   }
   stick.addEventListener('pointerdown',e=>{
-    if(!actions.active()||stickId!==null)return
+    if(!actions.active())return
+    // The replacement thumb may be non-primary if climb is still held.
+    if(stickId!==null)endPress(stickId)
     actions.unlock()
+    destination=null
+    if(drag)drag.steering=true
     stickId=e.pointerId
-    stick.setPointerCapture(stickId)
+    held.set(stickId,{el:stick,prop:'stick',type:e.pointerType})
+    capture(stick,stickId)
     adjust(e)
   })
-  stick.addEventListener('pointermove',adjust)
-  stick.addEventListener('lostpointercapture',e=>{
-    if(e.pointerId!==stickId)return
-    touch.x=touch.y=0
-    stickId=null
-    knob.style.transform=''
-  })
+  window.addEventListener('pointermove',adjust,true)
   for(const [id,prop] of [['jumpBtn','rise'],['diveBtn','dive'],['repairBtn','repair'],['hint','repair']]){
     const el=$('#'+id)
     el.addEventListener('pointerdown',e=>{
       if(!actions.active())return
       actions.unlock()
-      el.setPointerCapture(e.pointerId)
+      held.set(e.pointerId,{el,prop,type:e.pointerType})
+      capture(el,e.pointerId)
+      el.classList.add('held')
       if(prop==='rise')actions.jump()
       if(prop==='repair')trigger=true
       touch[prop]=true
     })
-    el.addEventListener('lostpointercapture',()=>touch[prop]=false)
   }
   $('#boardBtn').onclick=()=>{destination=null;actions.board()}
   $('#edge').onclick=navigate

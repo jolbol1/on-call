@@ -401,6 +401,8 @@ function syncFlightHUD(){
     set('#verbRise',game.flying?'Rise':'Jump')
     $('#descend').hidden=$('#diveBtn').hidden=!game.flying
     $('#boardBtn').innerHTML=icon(game.flying?'land':'fly',25)
+    $('#boardBtn').setAttribute('aria-label',game.flying?'Land':'Board ship')
+    $('#jumpBtn').setAttribute('aria-label',game.flying?'Climb':'Jump')
   }
   $('#map').classList.toggle('active',world.map)
 }

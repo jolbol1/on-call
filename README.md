@@ -29,7 +29,7 @@ Press **Q** to acknowledge the fan fire. Click the 3D view once to look around w
 | Q / T | Acknowledge an alert or open the status page |
 | P / V | Pause or toggle sound |
 
-On touchscreens, steer with the left stick, drag the view to look around and use the right-hand buttons to move vertically and work. Tap the alert to read its runbook. The incident history, logs and status page describe the game. No real alerts are sent.
+On touchscreens, steer with the left stick, drag the view to look around and use the right-hand buttons to move vertically and work. You can lift and reposition your steering thumb while holding climb or descend. Touching the stick cancels Navigate. Tap the alert to read its runbook. The incident history, logs and status page describe the game. No real alerts are sent.
 
 ## How the shifts change
 
@@ -72,6 +72,15 @@ node tests/layout.js layout http://127.0.0.1:4173/
 node tests/look.js controls http://127.0.0.1:4173/
 node tests/benchmark.js flight http://127.0.0.1:4173/ 60 1920x1080 1
 npm run playtest -- pilot http://127.0.0.1:4173/ perf-campaign 1920x1080
+```
+
+For mobile controls, install Playwright WebKit alongside Chrome. The first check simulates missing touch events, exercises two-thumb controls and checks button hit areas. The other two runs play the opening shift in portrait and landscape. WebKit uses an emulated iPhone viewport and synthetic pointer events for sustained presses.
+
+```sh
+npx playwright install webkit
+node tests/mobile.js
+node tests/touch.js ios http://127.0.0.1:4173/ webkit
+node tests/touch.js mobile http://127.0.0.1:4173/ chromium
 ```
 
 ## Artwork and publishing
