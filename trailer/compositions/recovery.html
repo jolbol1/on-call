@@ -1,0 +1,20 @@
+<template>
+  <div id="recovery-plate" data-composition-id="recovery" data-width="1920" data-height="1080" data-duration="1.66">
+    <section class="callout clip" id="recovery-card" data-start="0" data-duration="1.66" data-track-index="0">
+    <div class="brief">
+      <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></div>
+      <div class="heading">All services are online</div>
+    </div>
+  </section>
+    <script>
+      (function(){
+        const tl=gsap.timeline({paused:true})
+        const el=document.getElementById('recovery-card')
+        tl.fromTo(el,{y:-87,opacity:0,scale:.973},{y:0,opacity:1,scale:1,duration:.242,ease:'power3.out'},0)
+        tl.to(el,{y:-36,opacity:0,duration:.155,ease:'power2.in'},1.66-.155)
+        window.__timelines=window.__timelines||{}
+        window.__timelines['recovery']=tl
+      })()
+    </script>
+  </div>
+</template>

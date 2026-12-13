@@ -1,0 +1,256 @@
+[
+  {
+    "mode": "raw",
+    "entry": 563,
+    "fps": "59 FPS",
+    "events": [
+      [
+        "pointerdown",
+        -1
+      ],
+      [
+        "click",
+        0
+      ],
+      [
+        "keydown",
+        3
+      ],
+      [
+        "statechange",
+        39
+      ]
+    ],
+    "startup": [
+      [
+        -1708,
+        483.3,
+        14.7
+      ]
+    ],
+    "hitches": [
+      [
+        42,
+        33.3,
+        1.1
+      ]
+    ],
+    "worst": 33.3
+  },
+  {
+    "mode": "sound",
+    "entry": 429,
+    "fps": "60 FPS",
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "click",
+        0
+      ],
+      [
+        "keydown",
+        4
+      ],
+      [
+        "statechange",
+        40
+      ]
+    ],
+    "startup": [
+      [
+        -1723,
+        333.3,
+        9.9
+      ]
+    ],
+    "hitches": [],
+    "worst": 16.8
+  },
+  {
+    "mode": "keys",
+    "entry": 461,
+    "fps": "60 FPS",
+    "events": [
+      [
+        "keydown",
+        0
+      ],
+      [
+        "keydown",
+        3
+      ],
+      [
+        "statechange",
+        14
+      ]
+    ],
+    "startup": [
+      [
+        -1691,
+        366.6,
+        18.7
+      ]
+    ],
+    "hitches": [],
+    "worst": 16.8
+  },
+  {
+    "mode": "sound",
+    "entry": 431,
+    "fps": "60 FPS",
+    "events": [
+      [
+        "pointerdown",
+        -1
+      ],
+      [
+        "click",
+        0
+      ],
+      [
+        "keydown",
+        5
+      ],
+      [
+        "statechange",
+        38
+      ]
+    ],
+    "startup": [
+      [
+        -1725,
+        333.2,
+        4.1
+      ]
+    ],
+    "hitches": [],
+    "worst": 16.8
+  },
+  {
+    "mode": "raw",
+    "entry": 425,
+    "fps": "60 FPS",
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "click",
+        0
+      ],
+      [
+        "keydown",
+        3
+      ],
+      [
+        "statechange",
+        42
+      ]
+    ],
+    "startup": [
+      [
+        -1704,
+        333.4,
+        9.4
+      ]
+    ],
+    "hitches": [],
+    "worst": 16.8
+  },
+  {
+    "mode": "sound",
+    "entry": 435,
+    "fps": "60 FPS",
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "click",
+        0
+      ],
+      [
+        "keydown",
+        3
+      ],
+      [
+        "statechange",
+        37
+      ]
+    ],
+    "startup": [
+      [
+        -1707,
+        333.3,
+        3.2
+      ]
+    ],
+    "hitches": [],
+    "worst": 16.8
+  },
+  {
+    "mode": "keys",
+    "entry": 426,
+    "fps": "60 FPS",
+    "events": [
+      [
+        "keydown",
+        0
+      ],
+      [
+        "keydown",
+        3
+      ],
+      [
+        "statechange",
+        23
+      ]
+    ],
+    "startup": [
+      [
+        -1683,
+        316.7,
+        6.9
+      ]
+    ],
+    "hitches": [],
+    "worst": 16.8
+  },
+  {
+    "mode": "raw",
+    "entry": 427,
+    "fps": "60 FPS",
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "click",
+        0
+      ],
+      [
+        "keydown",
+        2
+      ],
+      [
+        "statechange",
+        36
+      ]
+    ],
+    "startup": [
+      [
+        -1694,
+        316.6,
+        4.7
+      ]
+    ],
+    "hitches": [],
+    "worst": 16.8
+  }
+]

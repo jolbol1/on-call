@@ -1,0 +1,20 @@
+<template>
+  <div id="array-plate" data-composition-id="array" data-width="1920" data-height="1080" data-duration="2.25">
+    <section class="callout clip" id="array-card" data-start="0" data-duration="2.25" data-track-index="0">
+    <div class="brief">
+      <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M5 6.5h2m2 0h2M5 17.5h2m2 0h2"/></svg></div>
+      <div><div class="heading">Parity mismatch</div><div class="reading">Repeat the light pattern</div></div>
+    </div>
+  </section>
+    <script>
+      (function(){
+        const tl=gsap.timeline({paused:true})
+        const el=document.getElementById('array-card')
+        tl.fromTo(el,{y:-87,opacity:0,scale:.973},{y:0,opacity:1,scale:1,duration:.242,ease:'power3.out'},0)
+        tl.to(el,{y:-36,opacity:0,duration:.155,ease:'power2.in'},2.25-.155)
+        window.__timelines=window.__timelines||{}
+        window.__timelines['array']=tl
+      })()
+    </script>
+  </div>
+</template>

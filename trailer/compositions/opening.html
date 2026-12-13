@@ -1,0 +1,22 @@
+<template>
+  <div id="opening-plate" data-composition-id="opening" data-width="1920" data-height="1080" data-duration="2.95">
+    <section class="callout clip" id="opening-card" data-start="0" data-duration="2.95" data-track-index="0">
+    <div class="logo"><img alt="Better Stack" src="assets/wordmark.svg">Cloud</div>
+    <div class="brief">
+      <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-3 3-6 3.7-9 3.5C2 14 5 20 12 22c7-2 10-8 9-16.5C18 5.7 15 5 12 2Z"/><path d="M12 8v4m0 4h.01"/></svg></div>
+      <div><div class="heading">Chassis fan 02 on fire</div><div class="reading">Fan stalled at 0 RPM · 96 °C</div></div>
+    </div>
+    <div class="response"><span>On call · You</span><span>Acknowledge</span></div>
+  </section>
+    <script>
+      (function(){
+        const tl=gsap.timeline({paused:true})
+        const el=document.getElementById('opening-card')
+        tl.fromTo(el,{y:-87,opacity:0,scale:.973},{y:0,opacity:1,scale:1,duration:.242,ease:'power3.out'},0)
+        tl.to(el,{y:-36,opacity:0,duration:.155,ease:'power2.in'},2.95-.155)
+        window.__timelines=window.__timelines||{}
+        window.__timelines['opening']=tl
+      })()
+    </script>
+  </div>
+</template>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920,height=1080">
+<title>On Call · Gameplay trailer</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url("assets/inter.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:Geist;src:url("assets/geist.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+body,html,#root{position:relative;width:1920px;height:1080px;overflow:hidden;margin:0;padding:0;color:#f8f9ff;background:#0c1022;font-family:Inter,sans-serif}
+#gameplay{display:block;position:absolute;inset:0;object-fit:cover}
+.callout{position:absolute;top:66px;left:73px;z-index:4;width:max-content;color:#f8f9ff;border:2px solid #ffffff27;background:#0b0c14f5;box-shadow:0 12px 34px #03041342;border-radius:28px;overflow:hidden}
+.brief{display:flex;align-items:center;gap:22px;padding:26px 34px 26px 26px}
+.logo{display:flex;align-items:center;gap:10px;color:#adb4cb;font-size:34px;letter-spacing:-1px;font-weight:500}
+.logo img{display:block;width:245px;height:34px}
+#opening-card{width:617px}
+#opening-card .logo{margin:28px 0 0 32px}
+.heading{font-size:38px;letter-spacing:-1.3px;line-height:1.13;font-weight:620}
+.reading{margin-top:9px;color:#bac2db;letter-spacing:-.48px;font-weight:460;font-size:29px}
+.symbol{border-radius:17px;width:78px;height:78px;display:grid;place-items:center;background:#36202e;box-shadow:inset 0 0 0 1px #fe779634;color:#ff8398}
+.symbol svg{display:block;width:46px;height:46px}
+.response{display:flex;align-items:center;justify-content:space-between;background:#1b2031c2;border-top:1px solid #ffffff0d;padding:19px 29px;color:#ff8398;font:500 28px Inter,sans-serif}
+.response span:last-child{display:flex;align-items:center;gap:10px;background:#5b63d3;border-radius:12px;color:white;padding:12px 22px}
+#recovery-card .symbol{border-radius:50%;background:#0dac83;color:#fff;width:62px;height:62px}
+#recovery-card .brief{padding:21px 30px 21px 24px}
+#recovery-card .heading{font-size:36px}
+.incident-layer,#headline-slam{position:absolute;inset:0;z-index:6}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="42" data-width="1920" data-height="1080" data-fps="60">
+  <video id="gameplay" class="clip" data-start="0" data-duration="42" data-track-index="0" width="1920" height="1080" src="assets/gameplay.mp4" muted playsinline preload="auto"></video>
+  <audio id="soundtrack" data-start="0" data-duration="42" data-track-index="1" src="assets/soundtrack.wav" data-volume="1"></audio>
+  <div id="opening" class="clip incident-layer" data-composition-id="opening" data-composition-src="compositions/opening.html" data-start="0.05" data-duration="2.95" data-track-index="2" data-width="1920" data-height="1080"></div>
+  <div id="disk" class="clip incident-layer" data-composition-id="disk" data-composition-src="compositions/disk.html" data-start="8.25" data-duration="2.75" data-track-index="2" data-width="1920" data-height="1080"></div>
+  <div id="array" class="clip incident-layer" data-composition-id="array" data-composition-src="compositions/array.html" data-start="22.5" data-duration="2.25" data-track-index="2" data-width="1920" data-height="1080"></div>
+  <div id="recovery" class="clip incident-layer" data-composition-id="recovery" data-composition-src="compositions/recovery.html" data-start="37.34" data-duration="1.66" data-track-index="2" data-width="1920" data-height="1080"></div>
+  <div id="headline-slam" class="clip" data-composition-id="headline-slam" data-composition-src="compositions/components/headline-slam.html" data-start="39" data-duration="3" data-track-index="3" data-width="1920" data-height="1080"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true})
+tl.set('#root',{opacity:1},42)
+window.__timelines=window.__timelines||{}
+window.__timelines.main=tl
+</script>
+</body>
+</html>

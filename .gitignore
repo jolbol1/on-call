@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.DS_Store
+test-output/
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.log
+/trailer/.hyperframes/
+# Finished movies and source footage are attached to the GitHub release.
+*.mp4
+/trailer/assets/*.wav
+/trailer/sources/*.pcm
+/trailer/sources/*.zip
+/trailer/sources/*.mp3
+
+/On-Call-Production-Media.tar

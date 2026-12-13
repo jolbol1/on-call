@@ -1,0 +1,20 @@
+<template>
+  <div id="disk-plate" data-composition-id="disk" data-width="1920" data-height="1080" data-duration="2.75">
+    <section class="callout clip" id="disk-card" data-start="0" data-duration="2.75" data-track-index="0">
+    <div class="brief">
+      <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12 6 4h12l4 8m-20 0h20v8H2zM5 16h2m2 0h2"/></svg></div>
+      <div><div class="heading">Drive failure</div><div class="reading">NVMe bay 04 · I/O timeout</div></div>
+    </div>
+  </section>
+    <script>
+      (function(){
+        const tl=gsap.timeline({paused:true})
+        const el=document.getElementById('disk-card')
+        tl.fromTo(el,{y:-87,opacity:0,scale:.973},{y:0,opacity:1,scale:1,duration:.242,ease:'power3.out'},0)
+        tl.to(el,{y:-36,opacity:0,duration:.155,ease:'power2.in'},2.75-.155)
+        window.__timelines=window.__timelines||{}
+        window.__timelines['disk']=tl
+      })()
+    </script>
+  </div>
+</template>

@@ -1,0 +1,114 @@
+
+> server-walk@1.0.0 test
+> node --test tests/*.test.js
+
+✔ indexed footing distinguishes the open bay, elevated cables and RAM lane (0.947375ms)
+✔ manual low pass through the RAM lane, climb, turn and douse the fan (4.716833ms)
+✔ a fast broadside into a DIMM bounces back and damages the hull once (0.717583ms)
+✔ a scrape after a short run-up deflects the ship without taking hull (0.247167ms)
+✔ glancing contact preserves the component of motion along the wall (0.39325ms)
+✔ horizontal steering holds the launch altitude, even against a wall (1.027083ms)
+✔ a manual climb clears the same DIMM bank without collision (0.580583ms)
+✔ map heading rotates movement, diagonals normalize and key repeat never toggles the map (0.185541ms)
+✔ N approaches the objective and manual input cancels without resuming (0.215667ms)
+✔ assisted flight preserves manual climb and descent, then cancels on impact (0.156291ms)
+✔ F lands, Space jumps and boosts once, F retrieves the parked ship (2.052041ms)
+✔ keyboard-only docking and walking to the live network socket (2.915167ms)
+✔ navigate shift 1 with live port 1 (25.3455ms)
+✔ navigate shift 1 with live port 2 (13.874417ms)
+✔ navigate shift 1 with live port 3 (9.967125ms)
+✔ navigate shift 1 with live port 4 (8.489417ms)
+✔ navigate shift 2 with live port 1 (10.576792ms)
+✔ navigate shift 2 with live port 2 (8.695125ms)
+✔ navigate shift 2 with live port 3 (7.971ms)
+✔ navigate shift 2 with live port 4 (8.245791ms)
+✔ navigate shift 3 with live port 1 (13.584583ms)
+✔ navigate shift 3 with live port 2 (9.914125ms)
+✔ navigate shift 3 with live port 3 (8.21025ms)
+✔ navigate shift 3 with live port 4 (7.868917ms)
+✔ navigate shift 4 with live port 1 (12.348834ms)
+✔ navigate shift 4 with live port 2 (10.164625ms)
+✔ navigate shift 4 with live port 3 (8.918458ms)
+✔ navigate shift 4 with live port 4 (8.724125ms)
+✔ navigate shift 5 with live port 1 (24.3955ms)
+✔ navigate shift 5 with live port 2 (15.808375ms)
+✔ navigate shift 5 with live port 3 (12.448166ms)
+✔ navigate shift 5 with live port 4 (21.198292ms)
+✔ navigate shift 6 with live port 1 (14.960833ms)
+✔ navigate shift 6 with live port 2 (12.834125ms)
+✔ navigate shift 6 with live port 3 (10.524666ms)
+✔ navigate shift 6 with live port 4 (9.720084ms)
+✔ navigate shift 7 with live port 1 (34.905667ms)
+✔ navigate shift 7 with live port 2 (22.715167ms)
+✔ navigate shift 7 with live port 3 (18.966334ms)
+✔ navigate shift 7 with live port 4 (18.192708ms)
+✔ navigate shift 8 with live port 1 (20.604125ms)
+✔ navigate shift 8 with live port 2 (18.090417ms)
+✔ navigate shift 8 with live port 3 (15.740834ms)
+✔ navigate shift 8 with live port 4 (16.641541ms)
+✔ navigate shift 9 with live port 1 (22.423959ms)
+✔ navigate shift 9 with live port 2 (22.888625ms)
+✔ navigate shift 9 with live port 3 (18.883416ms)
+✔ navigate shift 9 with live port 4 (19.816291ms)
+✔ paced campaign survives every shift with carried score (163.700583ms)
+ℹ Shift 1 · 83.2 s · 0 hits · 0 damage · minimum hull 100% · minimum health 88.9%
+ℹ Shift 2 · 96.6 s · 1 hit · 17 damage · minimum hull 83% · minimum health 83.3%
+ℹ Shift 3 · 103.5 s · 1 hit · 17 damage · minimum hull 83% · minimum health 81.1%
+ℹ Shift 4 · 117.2 s · 2 hits · 34 damage · minimum hull 70% · minimum health 82.7%
+ℹ Shift 5 · 137.0 s · 3 hits · 51 damage · minimum hull 66% · minimum health 84.5%
+ℹ Shift 6 · 140.6 s · 5 hits · 82 damage · minimum hull 34% · minimum health 85.0%
+ℹ Shift 7 · 175.2 s · 2 hits · 34 damage · minimum hull 83% · minimum health 74.5%
+ℹ Shift 8 · 176.2 s · 2 hits · 34 damage · minimum hull 70% · minimum health 80.0%
+ℹ Shift 9 · 226.6 s · 4 hits · 65 damage · minimum hull 70% · minimum health 61.0%
+ℹ Total 20.94 min · 20 hits · 334 damage · 70603 pts
+✔ pressing N during a wrong-port shock keeps the cable in hand (2.915042ms)
+✔ recover from port 2 and navigate to 1 (2.274917ms)
+✔ recover from port 3 and navigate to 1 (2.821209ms)
+✔ recover from port 4 and navigate to 1 (1.716041ms)
+✔ recover from port 1 and navigate to 2 (1.60075ms)
+✔ recover from port 3 and navigate to 2 (1.584334ms)
+✔ recover from port 4 and navigate to 2 (1.793875ms)
+✔ recover from port 1 and navigate to 3 (1.591625ms)
+✔ recover from port 2 and navigate to 3 (1.530541ms)
+✔ recover from port 4 and navigate to 3 (1.543459ms)
+✔ recover from port 1 and navigate to 4 (1.569167ms)
+✔ recover from port 2 and navigate to 4 (1.52525ms)
+✔ recover from port 3 and navigate to 4 (1.497125ms)
+✔ the socket is an obstacle and the seated plug stays in place until takeoff (14.641834ms)
+✔ waiting to launch and non-running modes freeze the incident clock, damage and rewards (2.605209ms)
+✔ contacts warn, fire, go safe and repeat on the shorter cycle of each shift (0.897708ms)
+✔ only live contacts damage within the cylindrical gap and rounded ends on either axis (0.361042ms)
+✔ electric shock briefly blocks flight controls, breaks the streak and grants recovery (1.607ms)
+✔ a contact at suit height shocks an engineer on foot and knocks them upward (0.266458ms)
+✔ heat requires sustained exposure, clears with distance or altitude and respects recovery (1.502083ms)
+✔ surges start nine seconds after the second repair and damage a low pilot only once (4.578667ms)
+✔ climbing, leaving the board or jumping over the surge prevents damage (1.047042ms)
+✔ late fan and CPU jobs spread once, accelerating server decay without damaging the pilot (9.862958ms)
+✔ a spread requires two distinct sprays and gives one reward only after both fires are out (5.319042ms)
+✔ blue packets repair both health pools once each, up to 100, only within reach (0.581459ms)
+✔ repair grace suppresses live contacts until the next job starts (0.806917ms)
+✔ a busy drive winch suspends server decay and contact damage (1.671ms)
+✔ using the wrong network port can kill the engineer before any further actions (0.472833ms)
+✔ holding spray after the final repair cannot repeat the resolution or completion bonus (1.178416ms)
+✔ fatal heat defeats a last-tick spray and cannot trigger another loss or reward (0.161042ms)
+✔ fatal spread defeats a last-tick spray and cannot trigger another loss or reward (0.073083ms)
+✔ zero server integrity ends the shift before a pickup (0.10325ms)
+✔ zero server integrity ends the shift before boarding (0.14925ms)
+✔ zero server integrity ends the shift before the final repair (0.063417ms)
+✔ chapter 5 previews 3 bays without scoring the landing pad (6.777875ms)
+✔ chapter 7 previews 4 bays without scoring the landing pad (2.891458ms)
+✔ chapter 8 previews 4 bays without scoring the landing pad (1.260583ms)
+✔ chapter 9 previews 5 bays without scoring the landing pad (1.205375ms)
+✔ walking across intermediate pads completes the array exactly once (12.019083ms)
+✔ tapping across intermediate pads completes the array exactly once (11.032958ms)
+✔ early Navigate, held replay and a wrong press preserve the next correct bay (5.989458ms)
+✔ blocked storage allows startup and session-only mute (1.243917ms)
+✔ sound respects a saved mute preference and saves changes (0.953375ms)
+ℹ tests 92
+ℹ suites 0
+ℹ pass 92
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 918.243584

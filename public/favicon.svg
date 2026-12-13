@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>On Call pilot</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#818bff"/><stop offset="1" stop-color="#464bc4"/>
+    </linearGradient>
+    <linearGradient id="suit" x2="0" y2="1">
+      <stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#bbcbff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#sky)"/>
+  <path d="M17 23 12 9" stroke="#16224c" stroke-width="4"/>
+  <circle cx="12" cy="10" r="5" fill="#ff842c"/>
+  <rect x="4" y="28" width="56" height="17" rx="6" fill="#283294"/>
+  <rect x="8" y="13" width="48" height="44" rx="20" fill="url(#suit)"/>
+  <rect x="12" y="21" width="40" height="30" rx="14" fill="#101731"/>
+  <path d="M24 31v9m16-9v9" stroke="#69edff" stroke-width="6" stroke-linecap="round"/>
+</svg>

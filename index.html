@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+  <title>On Call – A 3D Server Rescue Game on Better Stack Cloud</title>
+  <meta name="description" content="Play On Call, a free 3D browser game. Fly inside a server, put out fires and swap drives with a claw. Can you handle 72 incidents across nine shifts?">
+  <link rel="canonical" href="https://server-walk.onbetterstack.com/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Better Stack Cloud">
+  <meta property="og:url" content="https://server-walk.onbetterstack.com/">
+  <meta property="og:title" content="On Call — Can you keep the server online?">
+  <meta property="og:description" content="You're a tiny SRE with a ship and a claw. Fly between memory banks, fight fires and swap drives across 72 incidents. Play free in your browser.">
+  <meta property="og:image" content="https://server-walk.onbetterstack.com/share/on-call.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="On Call. A miniature repair ship sprays coolant on a burning fan between the server's memory banks.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="On Call — Can you keep the server online?">
+  <meta name="twitter:description" content="Fly a tiny repair ship inside a live server. Fight fires, swap drives and survive nine shifts in this free 3D browser game.">
+  <meta name="twitter:image" content="https://server-walk.onbetterstack.com/share/on-call.png">
+  <meta name="twitter:image:alt" content="On Call. A miniature repair ship sprays coolant on a burning fan between the server's memory banks.">
+  <meta name="theme-color" content="#0b0c14">
+  <meta name="application-name" content="On Call">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "@id": "https://server-walk.onbetterstack.com/#game",
+    "name": "On Call",
+    "url": "https://server-walk.onbetterstack.com/",
+    "description": "Pilot a tiny repair ship inside a live server. Fight fires, replace failed drives and restore network links across nine shifts and 72 incidents.",
+    "image": ["https://server-walk.onbetterstack.com/share/on-call.png", "https://server-walk.onbetterstack.com/share/on-call-square.png"],
+    "trailer": {"@id": "https://server-walk.onbetterstack.com/trailer/#video"},
+    "gamePlatform": "Web browser",
+    "applicationCategory": "GameApplication",
+    "genre": ["Action", "Simulation"],
+    "playMode": "https://schema.org/SinglePlayer",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "browserRequirements": "Requires JavaScript and WebGL 2"
+  }
+  </script>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="stage" aria-label="On Call. Click to look freely, Esc to release the cursor. Fly with WASD or arrows, rise with Space, descend with Shift. M toggles the map, F lands or boards, E sprays or repairs.">
+      Pilot a miniature repair ship through a server in this 3D browser game. Extinguish fires, replace drives and reconnect cables over nine shifts.
+    </canvas>
+    <div class="vignette"></div>
+    <header>
+      <div class="wordmark"><img src="/better-stack.svg" alt="Better Stack"><span>Cloud</span><h1 class="game-title"><svg viewBox="0 0 36 24" width="30" height="21" fill="none" aria-hidden="true"><path d="M1 13h8l4-9 6 16 5-11 3 4h8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/></svg>On Call</h1></div>
+      <button id="statusLink" title="Status page (T)"><i></i><span>Status page</span></button>
+      <div class="buttons">
+        <button id="map" title="Server map (M)" aria-label="Server map"></button>
+        <button id="audio" title="Toggle sound (V)" aria-label="Mute sound"></button>
+        <button id="pause" title="Pause (Esc)" aria-label="Pause"></button>
+        <button id="full" title="Full screen" aria-label="Enter full screen"></button>
+      </div>
+    </header>
+    <aside id="objective">
+      <div class="eyebrow"><i></i><span id="shift">Shift 01</span><span id="chapter"></span> <span class="division">/</span> <span id="count">Incident 1 of 6</span></div>
+      <div id="incident" data-state="ongoing">
+        <button id="detail" title="View incident">
+          <span class="shield"></span>
+          <span class="brief"><strong id="mission"></strong><span id="part"></span></span>
+          <span class="chevron"></span>
+        </button>
+        <div class="response">
+          <div><span id="state">Ongoing</span><span id="age"></span></div>
+          <button id="ack" class="ack">Acknowledge</button>
+          <button id="navigate" title="Steer horizontally. Control your altitude (N)">Navigate</button>
+        </div>
+      </div>
+      <button id="task" title="Navigate to your next objective"><span id="taskIcon"></span><span id="action"></span></button>
+      <div id="pilot" hidden><span id="pilotText"></span></div>
+      <div id="risk" hidden><span id="riskIcon"></span><span id="riskText"></span></div>
+    </aside>
+    <div id="status">
+      <div class="health hull"><span id="hullIcon"></span><span id="hullName">Hull integrity</span><strong id="hullValue">100%</strong></div>
+      <div id="hullGauge"><div></div></div>
+      <div class="health"><span id="pulse"></span>System health <strong id="hp">100%</strong></div>
+      <div id="gauge"><div></div></div>
+    </div>
+    <div id="stats">
+      <span id="cubeIcon"></span><b id="packets">0</b><small>/ 12</small><i></i>
+      <span id="starIcon"></span><b id="points">0</b><small>pts</small>
+    </div>
+    <div id="player" hidden class="tag" aria-hidden="true"><svg width="20" height="12" viewBox="0 0 20 12"><path d="M2 2 L10 9 L18 2" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <button id="beacon" class="tag" aria-label="Navigate to incident"><span>!</span></button>
+    <button id="hint" hidden><span id="verb"></span><i></i></button>
+    <button id="edge" class="tag" aria-label="Turn towards incident" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M21 12 4 4 8 12 4 20Z" fill="#ffae44"/></svg></button>
+    <div id="bearing"><span id="travel"></span><span id="altitude"></span></div>
+    <dialog id="console" aria-label="On Call incident console">
+      <div id="panel">
+        <nav><button id="incidentTab">Incidents</button><button id="statusTab">Status page</button>
+          <button id="closePanel" aria-label="Close"></button></nav>
+        <div id="screen"></div>
+      </div>
+    </dialog>
+    <div id="message" hidden role="status"></div>
+    <footer>
+      <div class="keys">
+        <div class="movement"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span id="verbMove">Fly</span></div>
+        <div><kbd>Space</kbd><span id="verbRise">Rise</span></div>
+        <div id="descend"><kbd>Shift</kbd><span>Dive</span></div>
+        <div><kbd>F</kbd><span id="verbBoard">Land</span></div>
+        <div><kbd>E</kbd><span id="verbFix">Spray</span></div>
+        <div><span id="mouse"></span><span id="lookMode">Click to look</span></div>
+      </div>
+      <div class="host"><span id="serverIcon"></span>PowerEdge R6525<i></i><span id="fps">— FPS</span></div>
+    </footer>
+    <div id="mobile">
+      <div id="stick"><i></i></div>
+      <button id="boardBtn" aria-label="Land or board"></button>
+      <button id="diveBtn" aria-label="Descend"></button>
+      <button id="repairBtn" aria-label="Hold to repair"></button>
+      <button id="jumpBtn" aria-label="Jump"></button>
+    </div>
+    <section id="overlay" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+        <div class="eyebrow" id="label">On Call</div>
+        <h2 id="heading">Shift paused</h2>
+        <div id="summary"></div>
+        <div id="info"></div>
+        <button id="resume" class="primary">Resume</button>
+        <button id="report" hidden>View status page</button>
+        <button id="restart">Restart shift</button>
+        <div id="missions" hidden>
+          <select id="missionPick" aria-label="Choose an unlocked shift"></select>
+          <button id="replay">Start shift</button>
+        </div>
+      </div>
+    </section>
+    <div id="loading"><span>Starting On Call…</span>
+      <noscript>Fly inside a server and repair 72 incidents across nine shifts. Enable JavaScript to play On Call or <a href="/trailer/">watch the gameplay trailer</a>.</noscript>
+    </div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

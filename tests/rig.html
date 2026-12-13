@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="canvas"></canvas>
+<script type="module">
+import { stage } from '../src/stage.js'
+import { Shift } from '../src/simulation.js'
+import { hardware } from '../src/hardware.js'
+import { glowTexture } from '../src/materials.js'
+import * as THREE from 'three'
+const world=stage(document.querySelector('canvas'))
+window.qa={world,Shift,hardware,glowTexture,THREE}
+</script>
+</body></html>
